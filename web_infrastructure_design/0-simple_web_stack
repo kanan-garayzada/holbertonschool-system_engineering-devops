@@ -1,0 +1,65 @@
+# Simple Web Stack Design
+
+## Scenario
+A user wants to access the website **www.foobar.com**. The request will go through a single server hosting the web, application, and database components.
+
+---
+
+## Infrastructure Components
+
+**1. Domain Name**  
+- Domain: `foobar.com`  
+- DNS Record: `www` (A record pointing to server IP `8.8.8.8`)  
+- Role: Translates the human-readable domain name into the server’s IP address so the browser can connect.
+
+**2. Server**  
+- A single physical or virtual machine hosting all components.  
+- Role: Provides computing resources to run the web server, application server, and database.
+
+**3. Web Server**  
+- Software: Nginx  
+- Role:  
+  - Listens for HTTP/HTTPS requests from clients.  
+  - Serves static files (HTML, CSS, JS).  
+  - Forwards dynamic requests to the application server.
+
+**4. Application Server**  
+- Role:  
+  - Hosts the application logic (your code base).  
+  - Processes user requests, queries the database, and returns responses to the web server.
+
+**5. Database**  
+- Software: MySQL  
+- Role:  
+  - Stores and organizes persistent data (e.g., user accounts, content).  
+  - Responds to queries from the application server.
+
+**6. Communication Protocol**  
+- The server communicates with the user’s browser over **HTTP/HTTPS** using the **TCP/IP** protocol suite.
+
+---
+
+## Issues with This Infrastructure
+
+1. **Single Point of Failure (SPOF):**  
+   - If the server goes down, the entire website becomes unavailable.
+
+2. **Downtime During Maintenance:**  
+   - Updating the web server, deploying new code, or restarting services causes temporary downtime.
+
+3. **Scalability Limitations:**  
+   - A single server cannot handle large volumes of incoming traffic efficiently.  
+   - High traffic may overwhelm CPU, memory, or database capacity.
+
+---
+
+## Summary
+
+This simple web stack illustrates a classic single-server setup:
+
+- **Domain** → resolves to **Server IP**  
+- **Server** → runs **Nginx (web server)**  
+- **Application Server** → executes code  
+- **Database (MySQL)** → stores data  
+
+It works for small projects but has limitations in **redundancy, maintenance, and scalability**.
